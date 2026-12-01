@@ -40,6 +40,17 @@ public class BossBehaviorTree : BT.BehaviorTree
                         new BT.Action(() => BT.NodeStatus.Running)
                     ),
 
+                    // 화면 전환 중에는 플레이어가 안 보이는 것처럼 제자리에 선다(진행 중인 공격은 위에서 끝까지 둔다).
+                    new BT.Sequence(
+                        new BT.Condition(() => ScreenTransition.HidesPlayer),
+                        new BT.Action(() =>
+                        {
+                            boss.StopMoving();
+                            boss.PublishLocomotionAnimation();
+                            return BT.NodeStatus.Running;
+                        })
+                    ),
+
                     new BT.Sequence(
                         new BT.Condition(() =>
                             board.Get<List<AbilityData>>(BBKey.AvailableAttacks).Count > 0),

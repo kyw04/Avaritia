@@ -82,7 +82,8 @@ public class GameOverUI : Singleton<GameOverUI>, IObserver<RunResetEvent>
         image.enabled = sprite != null;
     }
 
-    public void OnRestartButtonClick() => EventBus.Publish(new RunResetEvent());
+    public void OnRestartButtonClick() =>
+        ScreenTransition.Instance.Play(() => EventBus.Publish(new RunResetEvent()));
 
     public void OnNotify(RunResetEvent e) => UIManager.Instance.PopUntil(Key);
 }

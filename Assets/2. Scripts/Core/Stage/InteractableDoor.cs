@@ -50,11 +50,18 @@ public class InteractableDoor : MonoBehaviour, IInteractable, IObserver<StageNod
 
     public void Interact(Player player, InteractChoice choice)
     {
-        if (targetNode != null)
-            StageManager.Instance.MoveTo(targetNode);
-        else if (targetStage == null)
-            StageManager.Instance.MoveTo(StageManager.Instance.GetStage(roomType, battleRoomTypeFilter));
-        else if (targetStage != StageManager.Instance.CurrentStageData)
-            StageManager.Instance.AdvanceStage(targetStage);
+        // 같은 스테이지로 가는 문은 아무것도 하지 않으므로 전환하지 않는다.
+        if (targetNode == null && targetStage != null && targetStage == StageManager.Instance.CurrentStageData)
+            return;
+
+        ScreenTransition.Instance.Play(() =>
+        {
+            if (targetNode != null)
+                StageManager.Instance.MoveTo(targetNode);
+            else if (targetStage == null)
+                StageManager.Instance.MoveTo(StageManager.Instance.GetStage(roomType, battleRoomTypeFilter));
+            else
+                StageManager.Instance.AdvanceStage(targetStage);
+        });
     }
 }

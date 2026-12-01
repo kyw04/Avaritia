@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
-using UnityEngine.SceneManagement;
 
 public class StartSceenManager : MonoBehaviour
 {
@@ -17,7 +16,7 @@ public class StartSceenManager : MonoBehaviour
         if (control is UnityEngine.InputSystem.Controls.ButtonControl)
         {
             Debug.Log($"입력 기기: {control.device.name} -> 씬 전환 시작");
-            SceneManager.LoadScene(gameplaySceneName);
+            ScreenTransition.Instance.PlayScene(gameplaySceneName);
         }
         else
         {

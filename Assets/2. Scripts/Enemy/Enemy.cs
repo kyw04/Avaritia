@@ -424,7 +424,8 @@ public class Enemy : Entity, IStateOwner<Enemy>, IObserver<EntityDamagedEvent>
 
     public void FindTarget()
     {
-        if (Time.time < searchBlockedUntil)
+        // 화면 전환 중에는 플레이어가 안 보이는 것처럼 굴어 전투에 들어가지 않는다.
+        if (Time.time < searchBlockedUntil || ScreenTransition.HidesPlayer)
         {
             Target = null;
             return;
