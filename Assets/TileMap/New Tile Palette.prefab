@@ -196,7 +196,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 3
+      m_TileSpriteIndex: 4
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -846,7 +846,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 4
+      m_TileSpriteIndex: 8
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -996,7 +996,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 8
+      m_TileSpriteIndex: 10
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1025,10 +1025,10 @@ Tilemap:
     m_Data: {fileID: 249982050, guid: e7dc0a3e983159246addc120c2a3b5f6, type: 3}
   - m_RefCount: 14
     m_Data: {fileID: -1957031116, guid: e7dc0a3e983159246addc120c2a3b5f6, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: -1675507866, guid: e7dc0a3e983159246addc120c2a3b5f6, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: -799920660, guid: e7dc0a3e983159246addc120c2a3b5f6, type: 3}
   - m_RefCount: 14
     m_Data: {fileID: -283446530, guid: e7dc0a3e983159246addc120c2a3b5f6, type: 3}
   - m_RefCount: 1
@@ -1036,9 +1036,11 @@ Tilemap:
   - m_RefCount: 4
     m_Data: {fileID: 1170367312, guid: e7dc0a3e983159246addc120c2a3b5f6, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 1533978326, guid: e7dc0a3e983159246addc120c2a3b5f6, type: 3}
+    m_Data: {fileID: -799920660, guid: e7dc0a3e983159246addc120c2a3b5f6, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 893096177, guid: a57b2e7b352591d4e8cbd3491cf6cecf, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 1533978326, guid: e7dc0a3e983159246addc120c2a3b5f6, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 97
     m_Data:
@@ -1186,7 +1188,7 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &4999091147610011549
+--- !u!114 &2760461366451071414
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
