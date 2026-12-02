@@ -10883,7 +10883,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 418441670267862698, guid: 3b1815dce988a1349b5f5864f95274d8, type: 3}
   m_PrefabInstance: {fileID: 1243832560}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1121489437}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c2131e0be83644aea556bc977cb340ae, type: 3}
@@ -10894,7 +10894,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7112246994866901118, guid: 3b1815dce988a1349b5f5864f95274d8, type: 3}
   m_PrefabInstance: {fileID: 1243832560}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1121489437}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8a05de0ac134f4f9d01bef6b9da077, type: 3}
@@ -10905,7 +10905,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7562008208287547359, guid: 3b1815dce988a1349b5f5864f95274d8, type: 3}
   m_PrefabInstance: {fileID: 1243832560}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1121489437}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
@@ -14555,6 +14555,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1109349782}
   m_CullTransparentMesh: 1
+--- !u!1 &1121489437 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8602388445434068952, guid: 3b1815dce988a1349b5f5864f95274d8, type: 3}
+  m_PrefabInstance: {fileID: 1243832560}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1121489442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121489437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49edada2f3a0e63409cecb80bb30c7eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraBoundsBinder
+  spawner: {fileID: 913297240332155278}
+  confiner: {fileID: 1121489443}
+--- !u!114 &1121489443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121489437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
+  BoundingShape2D: {fileID: 0}
+  Damping: 0.5
+  SlowingDistance: 5
+  OversizeWindow:
+    Enabled: 0
+    MaxWindowSize: 0
+    Padding: 0
+  m_LegacyMaxWindowSize: -2
 --- !u!1001 &1126194607
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16237,7 +16276,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8602388445434068952, guid: 3b1815dce988a1349b5f5864f95274d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1121489443}
+    - targetCorrespondingSourceObject: {fileID: 8602388445434068952, guid: 3b1815dce988a1349b5f5864f95274d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1121489442}
   m_SourcePrefab: {fileID: 100100000, guid: 3b1815dce988a1349b5f5864f95274d8, type: 3}
 --- !u!1 &1245327763
 GameObject:
