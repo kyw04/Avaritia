@@ -169,13 +169,23 @@ public static class MinimapBuilder
             Mathf.Clamp01(Mathf.InverseLerp(worldRect.yMin, worldRect.yMax, world.y)));
     }
 
-    // 비율을 유지해 maxSize 안에 맞춘다. 너무 얇으면 높이만 minHeight로 올린다.
-    public static Vector2 FitSize(Vector2Int textureSize, Vector2 maxSize, float minHeight)
+    // center를 중심으로 한 viewSize 창을 지도 안으로 밀어 넣는다. 축마다 창이 지도보다 크면 지도 범위를 그대로 쓴다.
+    public static Rect GetViewRect(Vector2 center, Vector2 viewSize, Rect mapRect)
     {
-        float scale = Mathf.Min(maxSize.x / textureSize.x, maxSize.y / textureSize.y);
-        var size = new Vector2(textureSize.x * scale, textureSize.y * scale);
-        if (size.y < minHeight)
-            size.y = minHeight;
-        return size;
+        float w = Mathf.Min(viewSize.x, mapRect.width);
+        float h = Mathf.Min(viewSize.y, mapRect.height);
+        float x = Mathf.Clamp(center.x - w * 0.5f, mapRect.xMin, mapRect.xMax - w);
+        float y = Mathf.Clamp(center.y - h * 0.5f, mapRect.yMin, mapRect.yMax - h);
+        return new Rect(x, y, w, h);
+    }
+
+    // 월드 창을 지도 기준 0~1 좌표 사각형으로 바꾼다.
+    public static Rect ToUvRect(Rect view, Rect mapRect)
+    {
+        return new Rect(
+            (view.x - mapRect.x) / mapRect.width,
+            (view.y - mapRect.y) / mapRect.height,
+            view.width / mapRect.width,
+            view.height / mapRect.height);
     }
 }

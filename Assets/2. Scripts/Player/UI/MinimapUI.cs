@@ -13,7 +13,8 @@ public class MinimapUI : MonoBehaviour, IObserver<StageNodeChangedEvent>
     [SerializeField] private Image iconPrefab;
 
     [SerializeField] private Vector2 maxSize = new(320f, 140f);
-    [SerializeField] private float minHeight = 20f;
+    // 카메라가 보는 월드 크기의 몇 배를 미니맵 창으로 보여줄지.
+    [SerializeField, Min(0.1f)] private float viewScale = 2f;
     // 가장 바깥쪽 바닥·벽을 이 칸 수까지만 보여준다.
     [SerializeField, Min(0)] private int maxBorderThickness = 3;
 
@@ -39,11 +40,18 @@ public class MinimapUI : MonoBehaviour, IObserver<StageNodeChangedEvent>
     private InteractableDoor[] doors = System.Array.Empty<InteractableDoor>();
     private Texture2D texture;
     private Rect worldRect;
+    private Rect viewRect;
+    private Vector2 uiSize;
+    private Camera mainCamera;
     private bool hasMap;
     private bool dirty = true;
     private int usedIcons;
 
-    private void Awake() => EventBus.Subscribe<StageNodeChangedEvent>(this);
+    private void Awake()
+    {
+        mainCamera = Camera.main;
+        EventBus.Subscribe<StageNodeChangedEvent>(this);
+    }
 
     private void OnDestroy()
     {
@@ -64,7 +72,29 @@ public class MinimapUI : MonoBehaviour, IObserver<StageNodeChangedEvent>
         }
 
         if (hasMap)
+        {
+            UpdateView();
             UpdateIcons();
+        }
+    }
+
+    // 카메라를 따라가는 창을 지도 안에서 잡고, 창 비율에 맞춰 UI 크기를 정한다.
+    private void UpdateView()
+    {
+        float height = 2f * mainCamera.orthographicSize * viewScale;
+        var viewSize = new Vector2(height * mainCamera.aspect, height);
+        viewRect = MinimapBuilder.GetViewRect(mainCamera.transform.position, viewSize, worldRect);
+        terrainImage.uvRect = MinimapBuilder.ToUvRect(viewRect, worldRect);
+
+        float scale = Mathf.Min(maxSize.x / viewRect.width, maxSize.y / viewRect.height);
+        uiSize = new Vector2(viewRect.width * scale, viewRect.height * scale);
+        var rootRect = (RectTransform)transform;
+        if (rootRect.sizeDelta != uiSize)
+        {
+            rootRect.sizeDelta = uiSize;
+            terrainImage.rectTransform.sizeDelta = uiSize;
+            iconLayer.sizeDelta = uiSize;
+        }
     }
 
     private void Rebuild()
@@ -123,11 +153,6 @@ public class MinimapUI : MonoBehaviour, IObserver<StageNodeChangedEvent>
 
     private void SetUp(GameObject room)
     {
-        var size = MinimapBuilder.FitSize(new Vector2Int(texture.width, texture.height), maxSize, minHeight);
-        ((RectTransform)transform).sizeDelta = size;
-        terrainImage.rectTransform.sizeDelta = size;
-        iconLayer.sizeDelta = size;
-
         doors = room.GetComponentsInChildren<InteractableDoor>();
     }
 
@@ -173,6 +198,9 @@ public class MinimapUI : MonoBehaviour, IObserver<StageNodeChangedEvent>
 
     private void PlaceIcon(Vector2 world, Color color, float size)
     {
+        if (!viewRect.Contains(world))
+            return;
+
         if (usedIcons == iconPool.Count)
             iconPool.Add(Instantiate(iconPrefab, iconLayer));
 
@@ -184,6 +212,6 @@ public class MinimapUI : MonoBehaviour, IObserver<StageNodeChangedEvent>
         rt.anchorMin = rt.anchorMax = Vector2.zero;
         rt.pivot = new Vector2(0.5f, 0.5f);
         rt.sizeDelta = new Vector2(size, size);
-        rt.anchoredPosition = Vector2.Scale(MinimapBuilder.WorldToNormalized(world, worldRect), iconLayer.rect.size);
+        rt.anchoredPosition = Vector2.Scale(MinimapBuilder.WorldToNormalized(world, viewRect), uiSize);
     }
 }

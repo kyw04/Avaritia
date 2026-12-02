@@ -179,15 +179,36 @@ public class MinimapBuilderTests
         }
     }
 
-    [Test]
-    public void FitSize_KeepsAspectAndMinHeight()
-    {
-        var a = MinimapBuilder.FitSize(new Vector2Int(60, 10), new Vector2(320, 140), 20);
-        Assert.AreEqual(320f, a.x, 0.01f);
-        Assert.AreEqual(53.33f, a.y, 0.01f);
+    static readonly Rect ViewMap = new Rect(0, 0, 100, 50);
 
-        var b = MinimapBuilder.FitSize(new Vector2Int(400, 5), new Vector2(320, 140), 20);
-        Assert.AreEqual(320f, b.x, 0.01f);
-        Assert.AreEqual(20f, b.y, 0.01f);
+    [Test]
+    public void ViewRect_Inside_CenteredOnCamera()
+    {
+        var r = MinimapBuilder.GetViewRect(new Vector2(50, 25), new Vector2(20, 10), ViewMap);
+        Assert.AreEqual(new Rect(40, 20, 20, 10), r);
+    }
+
+    [Test]
+    public void ViewRect_NearEdge_ClampedInside()
+    {
+        var r = MinimapBuilder.GetViewRect(new Vector2(2, 48), new Vector2(20, 10), ViewMap);
+        Assert.AreEqual(new Rect(0, 40, 20, 10), r);
+    }
+
+    [Test]
+    public void ViewRect_LargerThanMap_UsesMapAxis()
+    {
+        var r = MinimapBuilder.GetViewRect(new Vector2(50, 25), new Vector2(200, 10), ViewMap);
+        Assert.AreEqual(new Rect(0, 20, 100, 10), r);
+    }
+
+    [Test]
+    public void ToUvRect_Maps01()
+    {
+        var uv = MinimapBuilder.ToUvRect(new Rect(40, 20, 20, 10), ViewMap);
+        Assert.AreEqual(0.4f, uv.x, 1e-5f);
+        Assert.AreEqual(0.4f, uv.y, 1e-5f);
+        Assert.AreEqual(0.2f, uv.width, 1e-5f);
+        Assert.AreEqual(0.2f, uv.height, 1e-5f);
     }
 }
